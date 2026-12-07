@@ -1,0 +1,14 @@
+# Local tools and previews: never publish
+.claude/
+*.zip
+
+# Source images not used by the live page
+assets/hero-source.webp
+assets/generated/hero-plate.webp
+assets/generated/hero-rider.webp
+assets/generated/scene-background.webp
+
+# OS junk
+Thumbs.db
+desktop.ini
+.DS_Store
