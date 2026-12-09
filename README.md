@@ -55,7 +55,11 @@ Create the first admin with `php artisan users:create-admin`. Add everyone else 
 
 Share image order: the page's own image, then the default in SEO Settings, then `public/assets/og/pabilipo-share.jpg` (1200 × 630).
 
-The sitemap, robots.txt and analytics settings are stored now and output from Phases 4 and 6.
+`/sitemap.xml` (`SeoFileController`) lists every page that is enabled, has its template, is set to index, has "Include in the XML sitemap" ticked and whose canonical is its own URL. `<lastmod>` is the latest of the template, SEO and page update times.
+
+`/robots.txt` is built per request, so there is no `public/robots.txt`. On production it uses SEO Settings → robots.txt (default: `Disallow: /admin`) and adds `Sitemap: {APP_URL}/sitemap.xml` unless the rules already have a Sitemap line. Every other environment gets `Disallow: /`.
+
+The analytics and verification settings are stored now and output from Phase 6.
 
 ## Search engines
 

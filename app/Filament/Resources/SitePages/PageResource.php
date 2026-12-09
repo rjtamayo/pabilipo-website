@@ -132,7 +132,7 @@ class PageResource extends Resource
                     Toggle::make('robots_index')->label('Allow search engines to show this page (index)'),
                     Toggle::make('robots_follow')->label('Allow search engines to follow links on this page (follow)'),
                     Toggle::make('in_sitemap')->label('Include in the XML sitemap')
-                        ->helperText('Pages set to noindex are always left out of the sitemap.'),
+                        ->helperText('Disabled pages, noindex pages and pages whose canonical URL points elsewhere are always left out of /sitemap.xml.'),
                 ]),
 
                 Tab::make('Social sharing')->icon(Heroicon::OutlinedShare)->schema([

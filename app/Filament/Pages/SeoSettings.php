@@ -9,6 +9,7 @@ use Filament\Forms\Components\FileUpload;
 use Filament\Forms\Components\TagsInput;
 use Filament\Forms\Components\Textarea;
 use Filament\Forms\Components\TextInput;
+use Filament\Infolists\Components\TextEntry;
 use Filament\Notifications\Notification;
 use Filament\Pages\Page;
 use Filament\Schemas\Components\Actions;
@@ -17,6 +18,7 @@ use Filament\Schemas\Components\Form;
 use Filament\Schemas\Components\Section;
 use Filament\Schemas\Schema;
 use Filament\Support\Icons\Heroicon;
+use Illuminate\Support\HtmlString;
 
 /**
  * Site-wide SEO defaults, like Yoast's "Site basics" and "Site representation".
@@ -88,6 +90,11 @@ class SeoSettings extends Page
                         ->extraInputAttributes(['class' => 'font-mono'])
                         ->placeholder("User-agent: *\nDisallow: /admin\n\nSitemap: https://pabilipo.ph/sitemap.xml")
                         ->helperText('Leave empty for the default shown. The sitemap line is added automatically.'),
+                    TextEntry::make('sitemap_info')->label('XML sitemap')
+                        ->state(fn () => new HtmlString(
+                            '<a href="/sitemap.xml" target="_blank" class="underline">/sitemap.xml</a> lists every enabled, indexable page. '
+                            .'Submit '.e(rtrim((string) config('app.url'), '/').'/sitemap.xml').' in Google Search Console once the site is live.'
+                        )),
                 ]),
             ]);
     }

@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use Carbon\CarbonInterface;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
 use Illuminate\Support\Facades\Storage;
@@ -127,6 +128,22 @@ class Page extends Model
     public function canonical(): string
     {
         return $this->canonical_url ?: $this->url();
+    }
+
+    /** Listed in /sitemap.xml: live, indexable, ticked "Include in the XML sitemap", and canonical to itself. */
+    public function belongsInSitemap(): bool
+    {
+        return $this->is_enabled
+            && ! $this->template_missing
+            && $this->robots_index
+            && $this->in_sitemap
+            && rtrim($this->canonical(), '/') === rtrim($this->url(), '/');
+    }
+
+    /** When the page last changed, for the sitemap's <lastmod>. */
+    public function lastModified(): ?CarbonInterface
+    {
+        return collect([$this->template_updated_at, $this->seo_updated_at, $this->updated_at])->filter()->max();
     }
 
     /** Bundled fallback, used when neither the page nor SEO Settings has a share image. */
