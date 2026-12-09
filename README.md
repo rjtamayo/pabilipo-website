@@ -59,7 +59,7 @@ Share image order: the page's own image, then the default in SEO Settings, then 
 
 `/robots.txt` is built per request, so there is no `public/robots.txt`. On production it uses SEO Settings → robots.txt (default: `Disallow: /admin`) and adds `Sitemap: {APP_URL}/sitemap.xml` unless the rules already have a Sitemap line. Every other environment gets `Disallow: /`.
 
-The analytics and verification settings are stored now and output from Phase 6.
+Analytics and verification (`components/analytics-head.blade.php`, `analytics-body.blade.php`) are output **only when `APP_ENV=production`**, from SEO Settings: the Google and Bing verification meta tags (the bare code or the whole pasted `<meta>` tag both work), Google Tag Manager (head script plus the `<noscript>` iframe after `<body>`) and GA4 (`gtag.js`). Each is left out when its field is empty. The admin panel never loads them.
 
 ## Search engines
 

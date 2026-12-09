@@ -5,6 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <x-seo-head :page="$page" />
   <meta name="theme-color" content="#3F5EE3" />
+  <x-analytics-head />
   {{-- Fonts are self-hosted (public/assets/fonts, OFL): same files Google Fonts serves, no third-party requests. --}}
   <link rel="preload" as="font" href="/assets/fonts/plus-jakarta-sans-latin.woff2" type="font/woff2" crossorigin />
   <link rel="preload" as="font" href="/assets/fonts/fredoka-latin.woff2" type="font/woff2" crossorigin />
@@ -22,6 +23,7 @@
   <x-structured-data :page="$page" />
 </head>
 <body>
+  <x-analytics-body />
   <a class="skip-link" href="#main">Skip to content</a>
 
   <!-- ============ HEADER ============ -->

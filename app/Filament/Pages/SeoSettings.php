@@ -81,8 +81,9 @@ class SeoSettings extends Page
                         ->regex('/^GTM-[A-Z0-9]+$/')
                         ->helperText('Use either GA4 or GTM, not both, unless GTM doesn\'t load GA4.'),
                     TextInput::make('google_site_verification')->label('Google Search Console code')
-                        ->helperText('Only the content="…" value. Not needed if you verify by DNS (recommended).'),
-                    TextInput::make('bing_site_verification')->label('Bing Webmaster code'),
+                        ->helperText('Paste the code or the whole <meta> tag. Not needed if you verify by DNS (recommended).'),
+                    TextInput::make('bing_site_verification')->label('Bing Webmaster code')
+                        ->helperText('Paste the code or the whole <meta> tag.'),
                 ]),
 
                 Section::make('robots.txt')->description('Served at /robots.txt on the live site. Staging always blocks all crawlers.')->schema([

@@ -21,6 +21,21 @@ class SeoSetting extends Model
         static::saved(fn () => Cache::forget('seo_settings'));
     }
 
+    /**
+     * A verification code as the meta tag needs it. Accepts the bare code or the whole
+     * <meta ... content="..."> tag pasted from Search Console / Bing Webmaster Tools.
+     */
+    public function verificationCode(string $field): ?string
+    {
+        $value = trim((string) $this->{$field});
+
+        if (preg_match('/content\s*=\s*["\']([^"\']+)["\']/i', $value, $match)) {
+            $value = trim($match[1]);
+        }
+
+        return $value !== '' ? $value : null;
+    }
+
     /** The single settings row, cached until it changes. */
     public static function current(): self
     {
