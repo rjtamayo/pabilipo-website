@@ -4,8 +4,8 @@ The old WordPress URLs and what happens to each are listed in `database/data/wor
 
 ## 1. Before launch (on staging)
 
-1. Deploy the `laravel` branch to staging. Hostinger's document root must point at `public/` (see "Deploying" in the README).
-2. First-deploy commands: `php artisan db:seed --force`, `php artisan storage:link`, `php artisan users:create-admin`.
+1. Deploy the `laravel` branch to staging. Hostinger's document root must point at `public/`. The full steps, including what Hostinger blocks, are in `docs/hostinger.md`.
+2. First-deploy commands: `php artisan migrate --force --seed`, the storage link (`ln -s ../storage/app/public public/storage`, because `storage:link` is blocked on Hostinger), `php artisan users:create-admin`.
 3. Load the redirect map: `php artisan redirects:import-wordpress` (run `--dry-run` first to preview). It never overwrites redirects an admin has changed unless you add `--force`.
 4. In the admin (`/admin`):
    - **Pages**: check the SEO tab of **Privacy Policy** and **Terms and Conditions**, then enable both. They start disabled, and the check below fails until they are on.
