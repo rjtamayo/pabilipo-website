@@ -65,6 +65,14 @@ The analytics and verification settings are stored now and output from Phase 6.
 
 Every environment except production sends `X-Robots-Tag: noindex, nofollow`. Only the server whose `.env` has `APP_ENV=production` (pabilipo.ph) can be indexed.
 
+## Speed
+
+- **Fonts** are self-hosted in `public/assets/fonts` (Fredoka and Plus Jakarta Sans, Latin and Latin-Extended, the same files Google Fonts serves; OFL licences alongside). The `@font-face` rules are inline in `layouts/app.blade.php`.
+- **CSS and JS** are linked through `App\Support\Asset::versioned()`, which adds `?v=<file time>`, so `public/.htaccess` lets browsers cache them for a year. Images are cached for 30 days: to replace one sooner, save it under a new name.
+- **Compression**: `public/.htaccess` gzips HTML, CSS, JS, XML and JSON.
+- **LCP image** (`scene-store.webp`) is preloaded.
+- **CI**: `.github/workflows/ci.yml` runs the tests and then Lighthouse (`lighthouserc.json`) on every push to `laravel` and every pull request to `main`. It fails on an SEO score under 90 or layout shift over 0.1; performance under 80 or LCP over 2.5 s is a warning, because CI uses PHP's built-in server, which doesn't compress. Reports are attached to each run. Run it locally with `npx @lhci/cli@0.14 autorun` while `php artisan serve --port=8123` is running.
+
 ## Running locally
 
 ```
