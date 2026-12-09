@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\PageController;
 use Illuminate\Support\Facades\Route;
 
-// Phase 1: the homepage only. Phase 2 replaces this with the page manager,
-// which reads enabled pages and their SEO settings from the database.
-Route::view('/', 'pages.home')->name('home');
+// Pages are managed in the admin panel (/admin): developers add Blade templates in
+// resources/views/pages, `php artisan pages:sync` detects them, admins enable them.
+Route::get('/', PageController::class)->name('home');
+Route::fallback(PageController::class);

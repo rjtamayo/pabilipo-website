@@ -14,12 +14,42 @@ routes/web.php                     page routes
 app/Http/Middleware/NoIndexOutsideProduction.php
 ```
 
-## Adding a page
+## Adding a page (developers)
 
-1. Create `resources/views/pages/<name>.blade.php`, starting with the page header comment (`Page:` and `Slug:`), then `@extends('layouts.app')` and the `title`, `description` and `content` sections. Copy `pages/home.blade.php` as a starting point.
+1. Create `resources/views/pages/<name>.blade.php` (subfolders are fine). Start it with the header comment, like WordPress's "Template Name", then `@extends('layouts.app')` and a `content` section:
+
+   ```blade
+   {{--
+     Page: About Us
+     Slug: about-us
+     Title: About Pabili Po | Local shops, one app
+     Description: How Pabili Po helps neighbourhood stores sell online.
+   --}}
+   @extends('layouts.app')
+
+   @section('content')
+     <main id="main">…</main>
+   @endsection
+   ```
+
+   `Page:` and `Slug:` are required. `Title:` and `Description:` are optional starting SEO values, used only the first time the page is detected.
 2. Commit and push through git. Don't edit files on the server over FTP: the next git deploy overwrites them.
+3. The deploy runs `php artisan pages:sync`, which adds the new template to the admin panel as a **disabled** page. An admin checks its SEO and enables it.
 
-From Phase 2, the admin panel detects new page templates, and admins enable them and edit their SEO there.
+Removing a template file stops its page being served. Its admin record and SEO are kept until an admin deletes it.
+
+## Admin panel (`/admin`)
+
+| Screen | What it does | Who |
+|---|---|---|
+| Pages | Every page template; enable/disable; URL; per-page SEO (title, description, focus keyword, canonical, index/follow, sitemap, share image, structured data) with a Google preview and checklist | Admin: all. SEO Editor: SEO only. Developer: view and "Detect new templates" |
+| Redirects | 301 / 302 / 410 rules with hit counts. Changing a live page's URL adds a 301 automatically | Admin, SEO Editor |
+| SEO Settings | Site name, title separator, default description and share image, organization details, GA4/GTM, verification codes, robots.txt | Admin, SEO Editor |
+| Users | Add people, set roles, block sign-in | Admin |
+
+Create the first admin with `php artisan users:create-admin`. Add everyone else in the panel.
+
+Share images, Open Graph, JSON-LD, the sitemap, robots.txt and analytics are stored now and output from Phase 3 onwards.
 
 ## Search engines
 
@@ -31,9 +61,24 @@ Every environment except production sends `X-Robots-Tag: noindex, nofollow`. Onl
 composer install
 copy .env.example .env
 php artisan key:generate
-php artisan serve
+php artisan migrate --seed
+php artisan storage:link
+php artisan users:create-admin
+php artisan serve --port=8123
+php artisan test
 ```
 
 ## Deploying
 
-Unlike the old static site, Laravel needs the web server's document root to point at `public/`. The server also needs `composer install --no-dev` and its own `.env`. Set up the deploy before merging this branch into `main`: `main` currently deploys the static site straight into `public_html`.
+Unlike the old static site, Laravel needs the web server's document root to point at `public/`. The server also needs its own `.env` (MySQL database, `APP_URL`, and `APP_ENV=production` on pabilipo.ph only). Set up the deploy before merging this branch into `main`: `main` currently deploys the static site straight into `public_html`.
+
+On every deploy:
+
+```
+composer install --no-dev --optimize-autoloader
+php artisan migrate --force
+php artisan pages:sync
+php artisan optimize
+```
+
+The first deploy also needs `php artisan db:seed --force`, `php artisan storage:link` and `php artisan users:create-admin`.

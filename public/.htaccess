@@ -13,10 +13,9 @@
     RewriteCond %{HTTP:x-xsrf-token} .
     RewriteRule .* - [E=HTTP_X_XSRF_TOKEN:%{HTTP:X-XSRF-Token}]
 
-    # Redirect Trailing Slashes If Not A Folder...
-    RewriteCond %{REQUEST_FILENAME} !-d
-    RewriteCond %{REQUEST_URI} (.+)/$
-    RewriteRule ^ %1 [L,R=301]
+    # Trailing slashes are handled by PageController, not here: an old WordPress
+    # URL such as /about-us/ must reach the Redirects list in one hop, without
+    # first bouncing to /about-us.
 
     # Send Requests To Front Controller...
     RewriteCond %{REQUEST_FILENAME} !-d

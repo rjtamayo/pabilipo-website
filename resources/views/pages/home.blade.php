@@ -1,11 +1,10 @@
 {{--
   Page: Home
   Slug: /
+  Title: Pabili Po: Your Business. One Platform.
+  Description: Pabili Po connects local buyers with community merchants and gives businesses e-commerce and POS tools in one platform.
 --}}
 @extends('layouts.app')
-
-@section('title', 'Pabili Po: Your Business. One Platform.')
-@section('description', 'Pabili Po connects local buyers with community merchants and gives businesses e-commerce and POS tools in one platform.')
 
 @section('content')
   <main id="main">
