@@ -100,3 +100,9 @@ php artisan optimize
 ```
 
 The first deploy also needs `php artisan db:seed --force`, `php artisan storage:link` and `php artisan users:create-admin`.
+
+## Switching from WordPress
+
+Follow [docs/cutover.md](docs/cutover.md). Two commands support it:
+- `php artisan redirects:import-wordpress` loads the redirect map for the old WordPress URLs (`database/data/wordpress-urls.php`) into the admin's Redirects list.
+- `php artisan site:check-cutover <url> [--production]` checks that every old URL lands where the map says, in one hop, and that the homepage, sitemap and robots.txt are healthy.

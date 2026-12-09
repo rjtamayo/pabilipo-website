@@ -1664,3 +1664,19 @@ p { margin: 0; }
   .em-in > *, .em-chips li { opacity: 1; translate: 0 0; }
   .eh-pulse, .eco-pkt { display: none; }
   .ct { transform: none; opacity: 1; }}
+
+
+/* =========================================================
+   Text pages (privacy policy, terms): resources/views/pages/*.blade.php
+   ========================================================= */
+.legal { padding: calc(var(--header-h) + clamp(2rem, 5vw, 3.5rem)) 0 clamp(4rem, 8vw, 6rem); }
+.legal .container { max-width: calc(760px + 2 * var(--gutter)); }
+.legal-head { padding-bottom: 1.5rem; margin-bottom: 2rem; border-bottom: 1px solid var(--line); }
+.legal h1 { font-size: clamp(2.1rem, 5vw, 3rem); font-weight: 700; margin-bottom: .75rem; }
+.legal-meta { color: var(--muted); font-size: .95rem; }
+.legal-body h2 { font-size: clamp(1.35rem, 2.6vw, 1.65rem); font-weight: 700; margin: 2.5rem 0 .85rem; }
+.legal-body h3 { font-size: 1.1rem; font-weight: 800; margin: 1.75rem 0 .6rem; }
+.legal-body p, .legal-body ul, .legal-body ol { margin: 0 0 1rem; color: var(--ink-2); }
+.legal-body ul, .legal-body ol { padding-left: 1.35rem; }
+.legal-body li { margin-bottom: .4rem; }
+.legal-body a { color: var(--teal-800); text-decoration-thickness: 1px; text-underline-offset: 2px; overflow-wrap: anywhere; }

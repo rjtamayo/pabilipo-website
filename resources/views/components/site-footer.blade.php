@@ -1,8 +1,9 @@
+{{-- Section links point at the homepage when used on an inner page. --}}@php($home = request()->is('/') ? '' : '/')
   <footer class="site-footer" id="contact">
     <div class="container">
       <div class="ft-top">
         <div class="ft-brand">
-          <a class="brand brand-footer" href="#top" aria-label="Pabili Po, Local Neighborhood Online: back to top">
+          <a class="brand brand-footer" href="{{ $home }}#top" aria-label="Pabili Po, Local Neighborhood Online: back to top">
             <img class="brand-logo" src="/assets/logo.webp" alt="" width="1750" height="690" loading="lazy" />
           </a>
           <p class="ft-tag" lang="tl">Hanap mo? <em>Dito lang.</em></p>
@@ -17,15 +18,15 @@
         <div class="ft-links">
           <nav aria-label="For businesses">
             <h3>Businesses</h3>
-            <ul role="list"><li><a href="#merchants">Merchant tools</a></li><li><a href="#offer">Pricing</a></li><li><a href="#business">Put your business online</a></li></ul>
+            <ul role="list"><li><a href="{{ $home }}#merchants">Merchant tools</a></li><li><a href="{{ $home }}#offer">Pricing</a></li><li><a href="{{ $home }}#business">Put your business online</a></li></ul>
           </nav>
           <nav aria-label="Shop">
             <h3>Shop</h3>
-            <ul role="list"><li><a href="#shoppers">Categories</a></li><li><a href="#easy">How it works</a></li><li><a href="#shop">Explore Pabili Po</a></li></ul>
+            <ul role="list"><li><a href="{{ $home }}#shoppers">Categories</a></li><li><a href="{{ $home }}#easy">How it works</a></li><li><a href="{{ $home }}#shop">Explore Pabili Po</a></li></ul>
           </nav>
           <nav aria-label="Company">
             <h3>Company</h3>
-            <ul role="list"><li><a href="#">About us</a></li><li><a href="#mission">Our vision</a></li><li><a href="#">Blogs</a></li><li><a href="#">Contact us</a></li></ul>
+            <ul role="list"><li><a href="#">About us</a></li><li><a href="{{ $home }}#mission">Our vision</a></li><li><a href="#">Blogs</a></li><li><a href="#">Contact us</a></li></ul>
           </nav>
           <nav aria-label="Support and legal">
             <h3>Support</h3>
