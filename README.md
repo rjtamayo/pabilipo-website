@@ -49,7 +49,13 @@ Removing a template file stops its page being served. Its admin record and SEO a
 
 Create the first admin with `php artisan users:create-admin`. Add everyone else in the panel.
 
-Share images, Open Graph, JSON-LD, the sitemap, robots.txt and analytics are stored now and output from Phase 3 onwards.
+## SEO output
+
+`components/seo-head.blade.php` prints the title, description, canonical, robots, Open Graph and X (Twitter) tags. `components/structured-data.blade.php` prints one JSON-LD `@graph` (`app/Support/StructuredData.php`): Organization and WebSite on every page, the page itself (its type is set in the admin), a BreadcrumbList on inner pages, and any extra JSON-LD typed in the admin.
+
+Share image order: the page's own image, then the default in SEO Settings, then `public/assets/og/pabilipo-share.jpg` (1200 × 630).
+
+The sitemap, robots.txt and analytics settings are stored now and output from Phases 4 and 6.
 
 ## Search engines
 

@@ -4,6 +4,7 @@ namespace App\Models;
 
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Model;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class Page extends Model
@@ -128,6 +129,47 @@ class Page extends Model
         return $this->canonical_url ?: $this->url();
     }
 
+    /** Bundled fallback, used when neither the page nor SEO Settings has a share image. */
+    public const DEFAULT_SHARE_IMAGE = 'assets/og/pabilipo-share.jpg';
+
+    public function shareTitle(): string
+    {
+        return $this->og_title ?: $this->metaTitle();
+    }
+
+    public function shareDescription(): ?string
+    {
+        return $this->og_description ?: $this->metaDescription();
+    }
+
+    /**
+     * The page's share image, else the site default from SEO Settings, else the bundled one.
+     *
+     * @return array{url: string, width: ?int, height: ?int, type: ?string}
+     */
+    public function shareImage(): array
+    {
+        $root = rtrim((string) config('app.url'), '/');
+        $upload = $this->og_image ?: SeoSetting::current()->default_og_image;
+
+        if ($upload && Storage::disk('public')->exists($upload)) {
+            $file = Storage::disk('public')->path($upload);
+            $url = $root.'/storage/'.ltrim(str_replace('\\', '/', $upload), '/');
+        } else {
+            $file = public_path(self::DEFAULT_SHARE_IMAGE);
+            $url = $root.'/'.self::DEFAULT_SHARE_IMAGE;
+        }
+
+        $size = is_file($file) ? @getimagesize($file) : false;
+
+        return [
+            'url' => $url,
+            'width' => $size[0] ?? null,
+            'height' => $size[1] ?? null,
+            'type' => $size['mime'] ?? null,
+        ];
+    }
+
     public function robots(): string
     {
         return ($this->robots_index ? 'index' : 'noindex').', '.($this->robots_follow ? 'follow' : 'nofollow');
@@ -158,7 +200,8 @@ class Page extends Model
             }
         }
 
-        $checks[] = ['ok' => filled($this->og_image) || filled(SeoSetting::current()->default_og_image), 'text' => 'Share image set (page or site default)'];
+        // A share image always exists (page, site default or bundled), so this one is advice, not a failure.
+        $checks[] = ['ok' => true, 'text' => filled($this->og_image) ? 'Page has its own share image' : 'Uses the default share image (fine, but a page-specific one gets more clicks)'];
         $checks[] = ['ok' => $this->robots_index, 'text' => $this->robots_index ? 'Page can be indexed' : 'Page is set to noindex'];
 
         return $checks;

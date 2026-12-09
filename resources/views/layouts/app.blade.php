@@ -12,6 +12,7 @@
   <link rel="preload" as="image" href="/assets/generated/scene-rider.webp" type="image/webp" />
   <link rel="stylesheet" href="/styles.css" />
   <script>document.documentElement.classList.add('js')</script>
+  <x-structured-data :page="$page" />
 </head>
 <body>
   <a class="skip-link" href="#main">Skip to content</a>
