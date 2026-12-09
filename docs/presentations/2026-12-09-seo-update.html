@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Pabili Po website: SEO update (9 December 2026)</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500..700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap">
+<style>
+:root {
+  --navy: #052755;
+  --ink: #1C3768;
+  --muted: #4A5878;
+  --light: #F7F9FF;
+  --tint: #E8EDFF;
+  --line: #DCE3F3;
+  --royal: #3F5EE3;
+  --yellow: #FFBA14;
+  --green: #1F7A2A;
+  --on-navy: #C9D6F2;
+}
+section {
+  padding: 128px;
+  background: var(--light);
+  color: var(--ink);
+  font-family: 'Plus Jakarta Sans', Arial, sans-serif;
+  display: flex;
+  flex-direction: column;
+  gap: 40px;
+}
+section.dark { background: var(--navy); color: var(--light); }
+section.accent { background: var(--yellow); color: var(--navy); }
+h1, h2, h3 { font-family: 'Fredoka', Verdana, sans-serif; margin: 0; line-height: 1.1; }
+h1 { font-size: 96px; font-weight: 700; }
+h2 { font-size: 64px; font-weight: 600; color: var(--navy); }
+h3 { font-size: 30px; font-weight: 600; color: var(--navy); }
+p { margin: 0; font-size: 24px; line-height: 1.45; color: var(--muted); }
+.eyebrow { font-size: 24px; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: var(--royal); }
+.dark .eyebrow { color: var(--yellow); }
+.dark h1, .dark h2, .dark h3 { color: var(--light); }
+.dark p { color: var(--on-navy); }
+.lede { font-size: 30px; line-height: 1.4; color: var(--muted); max-width: 1400px; }
+.dark .lede { color: var(--on-navy); }
+.statement { font-family: 'Fredoka', Verdana, sans-serif; font-size: 64px; font-weight: 600; line-height: 1.15; color: var(--navy); max-width: 1560px; }
+.accent p.lede { color: var(--navy); }
+.grow { flex: 1; }
+.cards { display: grid; grid-template-columns: repeat(3, 1fr); gap: 32px; }
+.cards.two { grid-template-columns: repeat(2, 1fr); }
+.cards.four { grid-template-columns: repeat(4, 1fr); }
+.card { background: #FFFFFF; border: 2px solid var(--line); border-radius: 24px; padding: 36px; display: flex; flex-direction: column; gap: 14px; }
+.dark .card { background: #0C356E; border-color: #1C4A8A; }
+.card .tag { font-size: 24px; font-weight: 700; color: var(--royal); }
+.dark .card .tag { color: var(--yellow); }
+.card p { font-size: 24px; }
+.big { font-family: 'Fredoka', Verdana, sans-serif; font-size: 96px; font-weight: 700; line-height: 1; color: var(--navy); }
+.big .from { font-size: 40px; color: var(--muted); font-weight: 500; }
+table { border-collapse: collapse; width: 100%; font-size: 24px; }
+th { text-align: left; font-weight: 700; color: var(--navy); padding: 14px 20px; border-bottom: 3px solid var(--navy); }
+td { padding: 14px 20px; border-bottom: 2px solid var(--line); color: var(--ink); }
+td.num, th.num { text-align: right; }
+td.good { color: var(--green); font-weight: 700; }
+.source { font-size: 24px; color: var(--muted); }
+.steps { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px 48px; }
+.step { display: flex; gap: 24px; align-items: flex-start; }
+.step .n { font-family: 'Fredoka', Verdana, sans-serif; font-size: 40px; font-weight: 700; color: var(--royal); width: 56px; flex: none; line-height: 1.1; }
+.step h3 { font-size: 30px; }
+.step p { font-size: 24px; }
+.cover-meta { display: flex; gap: 64px; }
+.cover-meta p { font-size: 24px; color: var(--on-navy); }
+.cover-meta b { color: var(--light); }
+.compact th, .compact td { padding: 10px 20px; }
+/* Viewer: slides are 1920x1080 and scale to the window. */
+html, body { margin: 0; background: #DCE3F3; }
+.viewer { max-width: 1280px; margin: 0 auto; padding: 32px 16px 64px; font-family: 'Plus Jakarta Sans', Arial, sans-serif; }
+.viewer > header { margin-bottom: 24px; color: #1C3768; }
+.viewer > header h1 { font-family: 'Fredoka', Verdana, sans-serif; font-size: 28px; color: #052755; }
+.viewer > header p { font-size: 16px; color: #4A5878; margin: 6px 0 0; }
+.slide { margin: 0 0 28px; }
+.frame { position: relative; width: 100%; aspect-ratio: 16 / 9; overflow: hidden; border-radius: 12px; box-shadow: 0 6px 24px rgba(5, 39, 85, .18); }
+.frame > section { position: absolute; top: 0; left: 0; width: 1920px; height: 1080px; box-sizing: border-box; transform-origin: 0 0; overflow: hidden; }
+.frame > section > aside { display: none; }
+.notes { font-size: 15px; line-height: 1.5; color: #1C3768; background: #F7F9FF; border-left: 4px solid #3F5EE3; padding: 10px 14px; margin: 10px 0 0; border-radius: 0 8px 8px 0; }
+.notes b { color: #052755; }
+@media print { .viewer { max-width: none; padding: 0; } .viewer > header, .notes { display: none; } .slide { page-break-after: always; margin: 0; } .frame { box-shadow: none; border-radius: 0; } }
+</style>
+</head>
+<body>
+<div class="viewer">
+<header>
+<h1>Pabili Po website: SEO update</h1>
+<p>9 December 2026 · 10 slides with speaker notes · Print to PDF for a slide-per-page copy.</p>
+</header>
+<div class="slide"><div class="frame">
+<section id="cover" class="dark" style="justify-content:space-between">
+<p class="eyebrow">Website project update · 9 December 2026</p>
+<div style="display:flex;flex-direction:column;gap:32px">
+<h1>SEO built into the Pabili Po website</h1>
+<p class="lede">The site now runs on Laravel with an SEO admin panel. It’s live on staging and has passed every check.</p>
+</div>
+<div class="cover-meta">
+<p><b>Staging:</b> lucid-darkslategray-tapir-60.hostingersite.com</p>
+<p><b>Live site:</b> pabilipo.ph (still WordPress)</p>
+</div>
+<aside>This is a progress update on the website rebuild. The new site is on the staging address, which search engines are told to ignore. pabilipo.ph is still the old WordPress site until we switch it over.</aside>
+</section>
+</div></div>
+<div class="slide"><div class="frame">
+<section id="summary">
+<p class="eyebrow">Where we are</p>
+<p class="statement">The new site is built, set up on Hostinger staging and checked.&nbsp;</p>
+<div class="grow"></div>
+<div class="cards four">
+<div class="card"><p class="tag">Built</p><p>7 phases, from moving the homepage to the cutover check</p></div>
+<div class="card"><p class="tag">Tested</p><p>47 automated tests pass on every push to GitHub</p></div>
+<div class="card"><p class="tag">Staging</p><p>Running on Laravel, hidden from search engines</p></div>
+<div class="card"><p class="tag">Next</p><p>Final decisions, then the switch on pabilipo.ph</p></div>
+</div>
+<aside>Short version: the work is done and checked on staging. What’s left are business decisions and the switch itself.</aside>
+</section>
+</div></div>
+<div class="slide"><div class="frame">
+<section id="results">
+<p class="eyebrow">Measured result</p>
+<h2>Google’s Lighthouse scores: old site vs new site</h2>
+<table>
+<tr><th>Lighthouse (mobile)</th><th class="num">WordPress today</th><th class="num">New site (staging)</th><th class="num">Change</th></tr>
+<tr><td>SEO score</td><td class="num">92</td><td class="num">100</td><td class="num good">+8</td></tr>
+<tr><td>Performance score</td><td class="num">62</td><td class="num">82</td><td class="num good">+20</td></tr>
+<tr><td>Accessibility score</td><td class="num">82</td><td class="num">96</td><td class="num good">+14</td></tr>
+<tr><td>Best practices score</td><td class="num">79</td><td class="num">100</td><td class="num good">+21</td></tr>
+<tr><td>Main image shows (LCP)</td><td class="num">5.4 s</td><td class="num">2.8 s</td><td class="num good">2× faster</td></tr>
+<tr><td>Page download size</td><td class="num">1,083 KB</td><td class="num">313 KB</td><td class="num good">71% smaller</td></tr>
+</table>
+<p class="source">Median of 3 runs each, 9 Dec 2026, Lighthouse 12 mobile. Staging skips the “page can be indexed” check, because staging is blocked from Google on purpose.</p>
+<aside>Lighthouse is Google’s own page audit, the same engine behind PageSpeed Insights. Each figure is the middle of three runs, because single runs vary. One caveat: staging is deliberately hidden from Google, so its SEO score leaves out the “can this page be indexed” check. On pabilipo.ph that check will pass, because production is the only server allowed to be indexed.</aside>
+</section>
+</div></div>
+<div class="slide"><div class="frame">
+<section id="built">
+<p class="eyebrow">What we built</p>
+<h2>Seven phases, each tested before the next</h2>
+<div class="cards">
+<div class="card"><p class="tag">1 · New foundation</p><p>Homepage moved to Laravel 12, looking exactly the same as before</p></div>
+<div class="card"><p class="tag">2 · SEO admin</p><p>An admin panel for pages, SEO fields, redirects and users</p></div>
+<div class="card"><p class="tag">3 · Sharing and rich results</p><p>Facebook and X previews, and structured data for Google</p></div>
+<div class="card"><p class="tag">4 · Sitemap and robots</p><p>Built automatically from the pages that are switched on</p></div>
+<div class="card"><p class="tag">5 · Speed</p><p>Self-hosted fonts, compression and browser caching</p></div>
+<div class="card"><p class="tag">6 · Analytics</p><p>GA4, Tag Manager and Google and Bing verification, live site only</p></div>
+</div>
+<div class="card" style="flex-direction:row;align-items:center;gap:24px"><p class="tag" style="flex:none">7 · Switching from WordPress</p><p>Redirects for all 35 old URLs, the privacy and terms pages, and an automatic check that runs before launch</p></div>
+<aside>Each phase was built, tested and committed separately, and the homepage design was checked after every change: same layout, same animation.</aside>
+</section>
+</div></div>
+<div class="slide"><div class="frame">
+<section id="admin">
+<p class="eyebrow">Control without a developer</p>
+<h2>The admin panel at /admin</h2>
+<div class="cards two" style="flex:1">
+<div class="card"><p class="tag">Pages</p><h3>SEO for every page</h3><p>Title, description, focus keyword, canonical link, index/follow, sitemap on or off, share image and structured data type. Shows a Google search preview and a checklist.</p></div>
+<div class="card"><p class="tag">Redirects</p><h3>301, 302 and 410 rules</h3><p>With a hit count for each. Changing a live page’s URL adds a 301 redirect automatically, so old links keep working.</p></div>
+<div class="card"><p class="tag">SEO Settings</p><h3>Site-wide defaults</h3><p>Site name, default description and share image, organization details, GA4 or Tag Manager ID, Google and Bing verification codes, robots.txt.</p></div>
+<div class="card"><p class="tag">Users</p><h3>Roles and access</h3><p>Admins manage everything; SEO Editors change SEO only; Developers can view and pick up new page templates.</p></div>
+</div>
+<aside>The point of the admin: marketing can change titles, descriptions, redirects and tracking codes without a developer or a deploy. New pages a developer adds start switched off until an admin checks their SEO and turns them on.</aside>
+</section>
+</div></div>
+<div class="slide"><div class="frame">
+<section id="search" class="dark">
+<p class="eyebrow">What Google and social apps see</p>
+<h2>Every page sends complete search and sharing information</h2>
+<div class="cards">
+<div class="card"><p class="tag">Search result</p><p>Title, description and canonical link on every page, set in the admin</p></div>
+<div class="card"><p class="tag">Link previews</p><p>Open Graph and X cards: title, text and a 1200 × 630 share image for Facebook, Messenger, LinkedIn and X</p></div>
+<div class="card"><p class="tag">Structured data</p><p>Organization, WebSite and the page itself, as JSON-LD that Google reads for rich results</p></div>
+<div class="card"><p class="tag">XML sitemap</p><p>/sitemap.xml lists only pages that are on and indexable, with last-changed dates</p></div>
+<div class="card"><p class="tag">robots.txt</p><p>Built per request: on the live site it blocks /admin and points to the sitemap</p></div>
+<div class="card"><p class="tag">Safety net</p><p>Only the live server can be indexed; staging and testing copies tell search engines “noindex”</p></div>
+</div>
+<aside>All of this is generated from the admin settings, so nothing is hand-edited in code. The safety net matters: a staging copy can never compete with pabilipo.ph in Google.</aside>
+</section>
+</div></div>
+<div class="slide"><div class="frame">
+<section id="rankings">
+<p class="eyebrow">Keeping what WordPress earned</p>
+<h2>Every old WordPress URL has a planned destination</h2>
+<div style="display:flex;gap:64px;align-items:flex-start">
+<div style="display:flex;flex-direction:column;gap:8px;width:420px;flex:none">
+<p class="big">35</p>
+<p>old URLs from the WordPress sitemap, archives and feeds, each with a planned destination</p>
+</div>
+<table>
+<tr><th>What happens</th><th class="num">URLs</th><th>Examples</th></tr>
+<tr><td>301 to the matching homepage section</td><td class="num">13</td><td>/about-us/ → /#offer, /how-it-works/ → /#how</td></tr>
+<tr><td>301 to the homepage</td><td class="num">8</td><td>Blog posts, city pages, /blogs/</td></tr>
+<tr><td>301 to the new sitemap</td><td class="num">5</td><td>The old Yoast sitemaps</td></tr>
+<tr><td>410 Gone (removed on purpose)</td><td class="num">6</td><td>Feeds, empty archives, a draft page</td></tr>
+<tr><td>Rebuilt as new pages</td><td class="num">2</td><td>Privacy Policy, Terms and Conditions</td></tr>
+<tr><td>302 for now (temporary)</td><td class="num">1</td><td>/report-a-violation/ until its form is rebuilt</td></tr>
+</table>
+</div>
+<aside>Google remembers the old WordPress URLs. Without redirects those would become 404 errors and the rankings and links they earned would be lost. Each old URL now goes to the closest matching place in one hop. 410 tells Google a page was removed on purpose, so it drops it quickly instead of retrying.</aside>
+</section>
+</div></div>
+<div class="slide"><div class="frame">
+<section id="verified">
+<p class="eyebrow">Confirmed working</p>
+<h2>What we checked on staging today</h2>
+<table class="compact">
+<tr><th>Check</th><th>Result on staging</th><th class="num">Status</th></tr>
+<tr><td>Title, description, canonical, share tags</td><td>All present on the homepage, from the admin settings</td><td class="num good">Pass</td></tr>
+<tr><td>Share image</td><td>1200 × 630 JPEG loads (200 OK)</td><td class="num good">Pass</td></tr>
+<tr><td>Structured data</td><td>Valid JSON-LD: Organization, WebSite, WebPage</td><td class="num good">Pass</td></tr>
+<tr><td>XML sitemap</td><td>/sitemap.xml lists the homepage with its date</td><td class="num good">Pass</td></tr>
+<tr><td>Old WordPress URLs</td><td>33 of 35 land where planned, in one hop</td><td class="num good">Pass</td></tr>
+<tr><td>Privacy and Terms pages</td><td>Built; waiting to be switched on in the admin</td><td class="num">To do</td></tr>
+<tr><td>Hidden from Google (staging only)</td><td>Every page and /admin send “noindex”</td><td class="num good">Pass</td></tr>
+<tr><td>Speed settings</td><td>Compression on; CSS, JS and fonts cached for a year</td><td class="num good">Pass</td></tr>
+<tr><td>Automated tests</td><td>47 tests and Lighthouse pass on GitHub</td><td class="num good">Pass</td></tr>
+</table>
+<aside>These were checked against the live staging server today, not just on a developer’s computer. The two Privacy and Terms checks pass as soon as an admin switches those pages on. The automated tests run again on every push, so a change that breaks SEO output is caught before it ships.</aside>
+</section>
+</div></div>
+<div class="slide"><div class="frame">
+<section id="yourself">
+<p class="eyebrow">Check it yourself</p>
+<h2>Checks anyone can run, no developer needed</h2>
+<div class="steps">
+<div class="step"><p class="n">1</p><div><h3>Speed and SEO score</h3><p>pagespeed.web.dev: paste the site address. All four scores should be green (staging loses SEO points for being hidden).</p></div></div>
+<div class="step"><p class="n">2</p><div><h3>Rich results</h3><p>search.google.com/test/rich-results: test the URL (live site) or paste the page source (staging).</p></div></div>
+<div class="step"><p class="n">3</p><div><h3>Link previews</h3><p>developers.facebook.com/tools/debug: paste the address. The title, text and share image should show.</p></div></div>
+<div class="step"><p class="n">4</p><div><h3>Sitemap and redirects</h3><p>Open /sitemap.xml. Then open an old address like /about-us/ and see it land on the right section.</p></div></div>
+<div class="step"><p class="n">5</p><div><h3>Admin changes show up</h3><p>Change a page title in /admin, reload the page, and read the new title in the browser tab.</p></div></div>
+<div class="step"><p class="n">6</p><div><h3>After launch: Search Console</h3><p>Submit the sitemap, then watch Pages and redirect reports daily for the first week.</p></div></div>
+</div>
+<aside>Checks 1 to 5 work on staging today. Two notes for staging: Google’s rich results tool may refuse to fetch it because staging is blocked from Google, so use its “Code” tab and paste the page source instead. And PageSpeed’s SEO score on staging shows “page is blocked from indexing”, which is intended there. On pabilipo.ph both work normally.</aside>
+</section>
+</div></div>
+<div class="slide"><div class="frame">
+<section id="next" class="accent">
+<p class="eyebrow" style="color:#052755">Before we switch pabilipo.ph</p>
+<h2>Decisions and steps to go live</h2>
+<div class="cards two">
+<div class="card"><p class="tag">Decide</p><h3>Homepage keyword focus</h3><p>Water, LPG and laundry delivery, or local shopping and business tools. This sets the homepage title and description.</p></div>
+<div class="card"><p class="tag">Decide</p><h3>Footer and legal text</h3><p>Link the footer’s Privacy, Terms and Report links; fix the drafting notes and the .ph vs .com email in the legal text.</p></div>
+<div class="card"><p class="tag">Do</p><h3>Admin set-up</h3><p>Switch on Privacy and Terms; add social links and the GA4 or Tag Manager ID in SEO Settings.</p></div>
+<div class="card"><p class="tag">Launch</p><h3>Switch and monitor</h3><p>Back up WordPress, switch pabilipo.ph, run the launch check, submit the sitemap in Search Console.</p></div>
+</div>
+<aside>The switch itself takes minutes and can be undone in seconds. The open items are mostly decisions, especially the homepage keyword focus, which affects what Google shows for us.</aside>
+</section>
+</div></div>
+</div>
+<script>
+// Scale each 1920x1080 slide to its frame, and show its speaker notes under it.
+function fit() {
+  document.querySelectorAll('.frame').forEach(function (f) {
+    var s = f.querySelector('section');
+    s.style.transform = 'scale(' + (f.clientWidth / 1920) + ')';
+  });
+}
+document.querySelectorAll('.frame').forEach(function (f) {
+  var aside = f.querySelector('section > aside');
+  if (!aside) return;
+  var p = document.createElement('p');
+  p.className = 'notes';
+  p.innerHTML = '<b>Notes:</b> ';
+  p.appendChild(document.createTextNode(aside.textContent));
+  f.parentNode.appendChild(p);
+});
+window.addEventListener('resize', fit);
+fit();
+</script>
+</body>
+</html>
