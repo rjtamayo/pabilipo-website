@@ -1,62 +1,13 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>Pabili Po: Your Business. One Platform.</title>
-  <meta name="description" content="Pabili Po connects local buyers with community merchants and gives businesses e-commerce and POS tools in one platform." />
-  <meta name="theme-color" content="#3F5EE3" />
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="preload" as="image" href="assets/logo.webp" type="image/webp" />
-  <link rel="preload" as="image" href="assets/generated/scene-rider.webp" type="image/webp" />
-  <link rel="stylesheet" href="styles.css" />
-  <script>document.documentElement.classList.add('js')</script>
-</head>
-<body>
-  <a class="skip-link" href="#main">Skip to content</a>
+{{--
+  Page: Home
+  Slug: /
+--}}
+@extends('layouts.app')
 
-  <!-- ============ HEADER ============ -->
-  <header class="site-header" data-header>
-    <div class="header-bar">
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="main-nav" data-nav-toggle>
-        <span class="sr-only">Menu</span><span class="nav-toggle-bars" aria-hidden="true"></span>
-      </button>
+@section('title', 'Pabili Po: Your Business. One Platform.')
+@section('description', 'Pabili Po connects local buyers with community merchants and gives businesses e-commerce and POS tools in one platform.')
 
-      <nav class="main-nav" id="main-nav" aria-label="Primary">
-        <ul class="nav-l" role="list">
-          <li class="has-sub" data-submenu>
-            <button class="nav-link sub-btn" type="button" aria-expanded="false" aria-controls="sub-about">About Us <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
-            <div class="sub" id="sub-about">
-              <a href="#offer">
-                <span class="sub-ic" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M3 10l1.5-5h15L21 10M4 10v10h16V10M3 10a3 3 0 006 0 3 3 0 006 0 3 3 0 006 0M9 20v-5h6v5"/></svg></span>
-                <span><b>About Pabili Po</b><small>Who we are and what we offer</small></span>
-              </a>
-              <a href="#mission">
-                <span class="sub-ic sub-ic-y" aria-hidden="true"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="5"/><circle cx="12" cy="12" r="1.5"/></svg></span>
-                <span><b>Mission &amp; Vision</b><small>Why we're bringing local businesses online</small></span>
-              </a>
-            </div>
-          </li>
-          <li><a class="nav-link" href="#how">How It Works</a></li>
-          <li><a class="nav-link" href="#shoppers">Shop</a></li>
-        </ul>
-        <ul class="nav-r" role="list">
-          <li><a class="nav-link" href="#for-businesses">For Businesses</a></li>
-          <li><a class="nav-link" href="#contact">Contact Us</a></li>
-          <li class="nav-cta"><a class="btn btn-primary btn-sm header-cta" href="#business">Sell on Pabili Po</a></li>
-        </ul>
-      </nav>
-
-      <a class="brand" href="#top" aria-label="Pabili Po, Local Neighborhood Online: home">
-        <img class="brand-logo" src="assets/logo.webp" alt="" width="1750" height="690" />
-      </a>
-
-      <a class="btn btn-primary btn-sm header-cta-m" href="#business">Sell<span class="cta-long"> on Pabili Po</span></a>
-    </div>
-  </header>
-
+@section('content')
   <main id="main">
     <!-- ============ 1. HERO ============ -->
     <section class="hero" id="top" aria-labelledby="hero-title">
@@ -160,8 +111,8 @@
                 <ellipse cx="744" cy="409" rx="40" ry="5" fill="#052755" opacity=".14"/>
                 
               </svg>
-              <img class="sc sc-house" data-depth=".008" src="assets/generated/scene-house.webp" alt="" width="534" height="289" decoding="async" />
-              <img class="sc sc-customer" src="assets/generated/scene-customer.webp" alt="" width="165" height="339" decoding="async" />
+              <img class="sc sc-house" data-depth=".008" src="/assets/generated/scene-house.webp" alt="" width="534" height="289" decoding="async" />
+              <img class="sc sc-customer" src="/assets/generated/scene-customer.webp" alt="" width="165" height="339" decoding="async" />
               <svg class="ride-route" viewBox="0 0 1000 455" preserveAspectRatio="none" aria-hidden="true">
                 <path class="route-base" d="M330 449 C 450 455, 560 442, 650 419"/>
                 <path class="route-fill" data-route pathLength="1" d="M330 449 C 450 455, 560 442, 650 419"/>
@@ -170,11 +121,11 @@
                 <div class="ride-flip" data-ride-flip>
                   <span class="ride-shadow"></span>
                   <span class="dust d1"></span><span class="dust d2"></span><span class="dust d3"></span>
-                  <img src="assets/generated/scene-rider.webp" alt="" width="327" height="382" decoding="async" />
+                  <img src="/assets/generated/scene-rider.webp" alt="" width="327" height="382" decoding="async" />
                 </div>
                 <span class="ride-chip chip-moving" data-chip="moving"><i class="pulse"></i>On the way · <b data-eta>4 min</b></span>
               </div>
-              <img class="sc sc-store" data-depth="-.01" src="assets/generated/scene-store.webp" alt="" width="365" height="483" decoding="async" />
+              <img class="sc sc-store" data-depth="-.01" src="/assets/generated/scene-store.webp" alt="" width="365" height="483" decoding="async" />
               <span class="ride-chip chip-store" data-chip="store"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10v10h16V10"/><path d="M2.5 10 4.5 4h15l2 6z"/></svg>Pabili po! Order ready</span>
               <span class="ride-chip chip-picked" data-chip="picked"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Picked up from the <span lang="tl">tindahan</span></span>
               <span class="ride-chip chip-done" data-chip="done"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>Delivered! Salamat po</span>
@@ -727,7 +678,7 @@
               <span class="orb o3"><svg viewBox="0 0 24 24"><circle cx="6" cy="17" r="3"/><circle cx="18" cy="17" r="3"/><path d="M6 17h3l3-6h4l2 6M12 11l-2-4H7M15 7h3"/></svg></span>
             </div>
             <div class="core-disc">
-              <img src="assets/logo.webp" alt="Pabili Po" width="1750" height="690" loading="lazy" decoding="async" />
+              <img src="/assets/logo.webp" alt="Pabili Po" width="1750" height="690" loading="lazy" decoding="async" />
               <span>connects</span>
             </div>
           </div>
@@ -830,7 +781,7 @@
                       <div class="lap-screen">
                         <div class="db" data-focus="0">
                           <aside class="db-side">
-                            <b><img src="assets/logo.webp" alt="" width="1750" height="690" loading="lazy" /></b>
+                            <b><img src="/assets/logo.webp" alt="" width="1750" height="690" loading="lazy" /></b>
                             <span class="on">Dashboard</span><span>Orders</span><span>Products</span><span>Customers</span><span>Payments</span><span>Reports</span>
                           </aside>
                           <div class="db-main">
@@ -888,7 +839,7 @@
           <span class="eq-p reveal" style="--i:2">POS</span><i class="reveal" style="--i:3">+</i>
           <span class="eq-p reveal" style="--i:4">Payments</span><i class="reveal" style="--i:5">+</i>
           <span class="eq-p reveal" style="--i:6">Delivery</span><i class="reveal" style="--i:7">=</i>
-          <span class="eq-logo reveal" style="--i:8"><img src="assets/logo.webp" alt="" width="1750" height="690" loading="lazy" /></span>
+          <span class="eq-logo reveal" style="--i:8"><img src="/assets/logo.webp" alt="" width="1750" height="690" loading="lazy" /></span>
         </p>
 
         <div class="bento">
@@ -971,7 +922,7 @@
           <div class="car-scene">
             <div class="car-bag" aria-hidden="true">
               <i class="bag-handle"></i>
-              <div class="bag-body" data-extrude="8,2.4"><span class="bag-face"><img src="assets/logo.webp" alt="" width="1750" height="690" loading="lazy" /><b>Hanap mo?<br />Dito lang.</b></span></div>
+              <div class="bag-body" data-extrude="8,2.4"><span class="bag-face"><img src="/assets/logo.webp" alt="" width="1750" height="690" loading="lazy" /><b>Hanap mo?<br />Dito lang.</b></span></div>
             </div>
             <ul class="ring" data-ring role="list" aria-label="Everyday essentials you can find on Pabili Po">
               <li class="cc" style="--t:#1A85FF;--t2:#7CC0FF;--e:#0F5FC2"><span class="cc-tok" data-extrude="5,2" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3s6 6.5 6 11a6 6 0 0 1-12 0c0-4.5 6-11 6-11"/></svg></span><b>Water</b><small>Refill gallons and bottled water</small></li>
@@ -1153,7 +1104,7 @@
               <div class="eco-hub" data-eco-hub>
                 <span class="eh-pulse"></span><span class="eh-pulse p2"></span>
                 <span class="eh-face">
-                  <img src="assets/logo.webp" alt="" width="1750" height="690" loading="lazy" />
+                  <img src="/assets/logo.webp" alt="" width="1750" height="690" loading="lazy" />
                   <b>A stronger business ecosystem</b>
                 </span>
               </div>
@@ -1269,58 +1220,4 @@
       </div>
     </section>
   </main>
-
-  <!-- ============ FOOTER ============ -->
-  <footer class="site-footer" id="contact">
-    <div class="container">
-      <div class="ft-top">
-        <div class="ft-brand">
-          <a class="brand brand-footer" href="#top" aria-label="Pabili Po, Local Neighborhood Online: back to top">
-            <img class="brand-logo" src="assets/logo.webp" alt="" width="1750" height="690" loading="lazy" />
-          </a>
-          <p class="ft-tag" lang="tl">Hanap mo? <em>Dito lang.</em></p>
-          <p class="ft-sub">Your all-in-one business solution: online store, POS and delivery for Philippine local businesses and the communities they serve.</p>
-          <!-- TODO: add the official Facebook and Instagram page URLs -->
-          <ul class="ft-social" role="list">
-            <li><a href="#" aria-label="Pabili Po on Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="fill" d="M22 12a10 10 0 10-11.6 9.9v-7H7.9V12h2.5V9.8c0-2.5 1.5-3.9 3.8-3.9 1.1 0 2.2.2 2.2.2v2.5h-1.3c-1.2 0-1.6.8-1.6 1.6V12h2.8l-.4 2.9h-2.4v7A10 10 0 0022 12z"/></svg></a></li>
-            <li><a href="#" aria-label="Pabili Po on Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle class="fill" cx="17.3" cy="6.7" r="1.2"/></svg></a></li>
-          </ul>
-        </div>
-
-        <div class="ft-links">
-          <nav aria-label="For businesses">
-            <h3>Businesses</h3>
-            <ul role="list"><li><a href="#merchants">Merchant tools</a></li><li><a href="#offer">Pricing</a></li><li><a href="#business">Put your business online</a></li></ul>
-          </nav>
-          <nav aria-label="Shop">
-            <h3>Shop</h3>
-            <ul role="list"><li><a href="#shoppers">Categories</a></li><li><a href="#easy">How it works</a></li><li><a href="#shop">Explore Pabili Po</a></li></ul>
-          </nav>
-          <nav aria-label="Company">
-            <h3>Company</h3>
-            <ul role="list"><li><a href="#">About us</a></li><li><a href="#mission">Our vision</a></li><li><a href="#">Blogs</a></li><li><a href="#">Contact us</a></li></ul>
-          </nav>
-          <nav aria-label="Support and legal">
-            <h3>Support</h3>
-            <ul role="list"><li><a href="#">Report a violation</a></li><li><a href="#">Privacy</a></li><li><a href="#">Terms</a></li></ul>
-          </nav>
-        </div>
-      </div>
-
-      <div class="ft-areas">
-        <p class="ft-areas-t"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0114 0C19 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></svg><span><b>Service areas</b> Serving communities across the Philippines</span></p>
-        <ul class="ft-pills" role="list" aria-label="Featured locations">
-          <li>Cagayan de Oro City</li><li>Metro Manila</li><li>Mandaluyong</li>
-        </ul>
-      </div>
-
-      <div class="ft-bottom">
-        <p>© <span data-year>2026</span> Pabili Po. Built for small and medium enterprises (SMEs).</p>
-        <p>Made with <span class="ft-heart" aria-hidden="true">♥</span><span class="sr-only">love</span> in the Philippines.</p>
-      </div>
-    </div>
-  </footer>
-
-  <script src="main.js" defer></script>
-</body>
-</html>
+@endsection

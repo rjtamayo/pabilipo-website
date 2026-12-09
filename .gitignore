@@ -3,10 +3,31 @@
 *.zip
 
 # Source images not used by the live page
-assets/hero-source.webp
-assets/generated/hero-plate.webp
-assets/generated/hero-rider.webp
-assets/generated/scene-background.webp
+public/assets/hero-source.webp
+public/assets/generated/hero-plate.webp
+public/assets/generated/hero-rider.webp
+public/assets/generated/scene-background.webp
+
+# Laravel
+/vendor
+/node_modules
+/public/build
+/public/hot
+/public/storage
+/storage/*.key
+/storage/pail
+.env
+.env.backup
+.env.production
+.phpunit.result.cache
+/.phpunit.cache
+*.log
+
+# Editors
+/.idea
+/.vscode
+/.fleet
+/.zed
 
 # OS junk
 Thumbs.db

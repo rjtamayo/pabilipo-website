@@ -1,26 +1,39 @@
-# Pabili Po: homepage
+# Pabili Po: website (Laravel)
 
-Static homepage for pabilipo.ph. It's plain HTML, CSS and JavaScript with no build step.
+The pabilipo.ph website, built on Laravel 12. Pages are hand-written Blade views. The header and footer are shared components, so every page uses the same markup.
 
 ```
-index.html   page markup
-styles.css   all styles (brand palette in :root)
-main.js      scroll animations, header menu, particles
-assets/      logo and hero scene images
+resources/views/
+  layouts/app.blade.php            <html>, <head>, skip link, scripts
+  components/site-header.blade.php site header (shared)
+  components/site-footer.blade.php site footer (shared)
+  pages/home.blade.php             homepage content (<main>)
+public/
+  styles.css, main.js, assets/     front-end files, served as-is (no build step)
+routes/web.php                     page routes
+app/Http/Middleware/NoIndexOutsideProduction.php
+```
+
+## Adding a page
+
+1. Create `resources/views/pages/<name>.blade.php`, starting with the page header comment (`Page:` and `Slug:`), then `@extends('layouts.app')` and the `title`, `description` and `content` sections. Copy `pages/home.blade.php` as a starting point.
+2. Commit and push through git. Don't edit files on the server over FTP: the next git deploy overwrites them.
+
+From Phase 2, the admin panel detects new page templates, and admins enable them and edit their SEO there.
+
+## Search engines
+
+Every environment except production sends `X-Robots-Tag: noindex, nofollow`. Only the server whose `.env` has `APP_ENV=production` (pabilipo.ph) can be indexed.
+
+## Running locally
+
+```
+composer install
+copy .env.example .env
+php artisan key:generate
+php artisan serve
 ```
 
 ## Deploying
 
-The `main` branch is the live site. Hostinger pulls it into `public_html` whenever `main` changes. Hostinger's Git deploy is connected to this repo, and GitHub calls its webhook on every push.
-
-To publish a change:
-
-1. Edit the files and preview them locally.
-2. Commit, then push to `main`.
-3. Hostinger deploys it within a few seconds. Press Ctrl + F5 on the live site to see it.
-
-To try something without touching the live site, work on a separate branch and merge it into `main` when it's ready.
-
-## Before launch
-
-Some links still point to `#`: the Mission & Vision button, the social links, the footer company and legal links, and the shop and register buttons. The testimonials are placeholders.
+Unlike the old static site, Laravel needs the web server's document root to point at `public/`. The server also needs `composer install --no-dev` and its own `.env`. Set up the deploy before merging this branch into `main`: `main` currently deploys the static site straight into `public_html`.
